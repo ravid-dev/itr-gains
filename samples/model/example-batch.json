@@ -1,0 +1,272 @@
+{
+  "schemaVersion": 1,
+  "parser": "example@1",
+  "fileSha256": "0000000000000000000000000000000000000000000000000000000000000001",
+  "instruments": [
+    {
+      "id": "ISIN:INE009A01021",
+      "assetClass": "EQUITY_SHARE",
+      "segment": "EQUITY",
+      "isin": "INE009A01021",
+      "symbol": "INFY",
+      "exchange": "NSE",
+      "name": "Infosys Ltd",
+      "listed": true,
+      "currency": "INR"
+    },
+    {
+      "id": "ISIN:INE002A01018",
+      "assetClass": "EQUITY_SHARE",
+      "segment": "EQUITY",
+      "isin": "INE002A01018",
+      "symbol": "RELIANCE",
+      "exchange": "NSE",
+      "name": "Reliance Industries Ltd",
+      "listed": true,
+      "currency": "INR"
+    },
+    {
+      "id": "ISIN:INF999Z01AB9",
+      "assetClass": "MF_EQUITY_ORIENTED",
+      "segment": "NONE",
+      "isin": "INF999Z01AB9",
+      "name": "Example Flexi Cap Fund - Direct Growth (fictional)",
+      "currency": "INR"
+    },
+    {
+      "id": "OPT:NSE:NIFTY:2026-01-27:CE:2400000",
+      "assetClass": "OPTION",
+      "segment": "EQUITY",
+      "symbol": "NIFTY26JAN24000CE",
+      "exchange": "NSE",
+      "name": "NIFTY 27-Jan-2026 24000 CE",
+      "listed": true,
+      "currency": "INR",
+      "derivative": {
+        "underlying": "NIFTY",
+        "expiry": "2026-01-27",
+        "optionType": "CE",
+        "strike": 2400000,
+        "lotSize": 75000000
+      }
+    }
+  ],
+  "events": [
+    {
+      "id": "ex-t1",
+      "type": "TRADE",
+      "ownerId": "owner-self",
+      "accountId": "acct-broker-1",
+      "provenance": {
+        "parser": "zerodha-tradebook@1",
+        "fileSha256": "0000000000000000000000000000000000000000000000000000000000000001",
+        "rows": [
+          2
+        ]
+      },
+      "instrumentId": "ISIN:INE009A01021",
+      "side": "BUY",
+      "tradeDate": "2024-05-10",
+      "settlementDate": "2024-05-13",
+      "quantity": 10000000,
+      "price": "1432.50",
+      "grossValue": 1432500,
+      "charges": {
+        "stt": 1433,
+        "exchange": 43,
+        "stampDuty": 215,
+        "gst": 8,
+        "sebi": 1
+      },
+      "product": "DELIVERY",
+      "currency": "INR",
+      "orderId": "ORD-0001",
+      "tradeId": "TRD-0001"
+    },
+    {
+      "id": "ex-ca1",
+      "type": "CORPORATE_ACTION",
+      "ownerId": "owner-self",
+      "accountId": "acct-broker-1",
+      "provenance": {
+        "parser": "manual@1",
+        "fileSha256": "0000000000000000000000000000000000000000000000000000000000000001",
+        "rows": [
+          1
+        ]
+      },
+      "kind": "BONUS",
+      "instrumentId": "ISIN:INE002A01018",
+      "date": "2024-10-28",
+      "ratio": {
+        "new": 1,
+        "old": 1
+      }
+    },
+    {
+      "id": "ex-t2",
+      "type": "TRADE",
+      "ownerId": "owner-self",
+      "accountId": "acct-broker-1",
+      "provenance": {
+        "parser": "zerodha-tradebook@1",
+        "fileSha256": "0000000000000000000000000000000000000000000000000000000000000001",
+        "rows": [
+          9
+        ]
+      },
+      "instrumentId": "ISIN:INE009A01021",
+      "side": "SELL",
+      "tradeDate": "2026-06-15",
+      "settlementDate": "2026-06-16",
+      "quantity": 4000000,
+      "price": "1610.00",
+      "grossValue": 644000,
+      "charges": {
+        "stt": 644,
+        "exchange": 19,
+        "gst": 4,
+        "dpCharges": 1534
+      },
+      "product": "DELIVERY",
+      "currency": "INR"
+    },
+    {
+      "id": "ex-t3",
+      "type": "TRADE",
+      "ownerId": "owner-self",
+      "accountId": "acct-broker-1",
+      "provenance": {
+        "parser": "zerodha-tradebook@1",
+        "fileSha256": "0000000000000000000000000000000000000000000000000000000000000001",
+        "rows": [
+          12
+        ]
+      },
+      "instrumentId": "OPT:NSE:NIFTY:2026-01-27:CE:2400000",
+      "side": "BUY",
+      "tradeDate": "2026-01-20",
+      "quantity": 75000000,
+      "price": "42.15",
+      "grossValue": 316125,
+      "charges": {
+        "brokerage": 2000,
+        "exchange": 112,
+        "gst": 380,
+        "stampDuty": 9
+      },
+      "product": "CARRYFORWARD",
+      "currency": "INR"
+    },
+    {
+      "id": "ex-ds1",
+      "type": "DERIVATIVE_SETTLEMENT",
+      "ownerId": "owner-self",
+      "accountId": "acct-broker-1",
+      "provenance": {
+        "parser": "zerodha-tradebook@1",
+        "fileSha256": "0000000000000000000000000000000000000000000000000000000000000001",
+        "rows": [
+          13
+        ]
+      },
+      "instrumentId": "OPT:NSE:NIFTY:2026-01-27:CE:2400000",
+      "kind": "EXPIRED_WORTHLESS",
+      "date": "2026-01-27",
+      "quantity": 75000000,
+      "position": "LONG",
+      "settlementPrice": 0,
+      "charges": {}
+    },
+    {
+      "id": "ex-i1",
+      "type": "INCOME",
+      "ownerId": "owner-self",
+      "accountId": "acct-broker-1",
+      "provenance": {
+        "parser": "manual@1",
+        "fileSha256": "0000000000000000000000000000000000000000000000000000000000000001",
+        "rows": [
+          2
+        ]
+      },
+      "kind": "DIVIDEND",
+      "instrumentId": "ISIN:INE009A01021",
+      "date": "2026-06-30",
+      "recordDate": "2026-05-30",
+      "gross": 22000,
+      "taxWithheld": 0,
+      "currency": "INR"
+    },
+    {
+      "id": "ex-t4",
+      "type": "TRADE",
+      "ownerId": "owner-self",
+      "accountId": "acct-rta-1",
+      "provenance": {
+        "parser": "cams-cas@1",
+        "fileSha256": "0000000000000000000000000000000000000000000000000000000000000001",
+        "rows": [
+          40
+        ]
+      },
+      "instrumentId": "ISIN:INF999Z01AB9",
+      "side": "BUY",
+      "tradeDate": "2026-04-07",
+      "quantity": 123449000,
+      "price": "40.5005",
+      "grossValue": 499975,
+      "charges": {
+        "stampDuty": 25
+      },
+      "product": "DELIVERY",
+      "currency": "INR"
+    }
+  ],
+  "realisedLots": [
+    {
+      "id": "ex-r1",
+      "ownerId": "owner-self",
+      "accountId": "acct-broker-1",
+      "instrumentId": "ISIN:INE009A01021",
+      "provenance": {
+        "parser": "zerodha-taxpnl@1",
+        "fileSha256": "0000000000000000000000000000000000000000000000000000000000000001",
+        "rows": [
+          7
+        ]
+      },
+      "quantity": 4000000,
+      "buyDate": "2024-05-10",
+      "sellDate": "2026-06-15",
+      "buyValue": 573000,
+      "sellValue": 644000,
+      "sourceCategory": "Long Term"
+    }
+  ],
+  "holdings": [
+    {
+      "id": "ex-h1",
+      "ownerId": "owner-self",
+      "accountId": "acct-broker-1",
+      "instrumentId": "ISIN:INE009A01021",
+      "provenance": {
+        "parser": "zerodha-holdings@1",
+        "fileSha256": "0000000000000000000000000000000000000000000000000000000000000001",
+        "rows": [
+          3
+        ]
+      },
+      "asOf": "2026-06-30",
+      "quantity": 6000000,
+      "lots": [
+        {
+          "quantity": 6000000,
+          "acquisitionDate": "2024-05-10",
+          "cost": 859500
+        }
+      ]
+    }
+  ],
+  "warnings": []
+}

@@ -1,0 +1,19 @@
+{
+  "name": "itr-gains",
+  "version": "0.0.0",
+  "description": "Local-first family finance and ITR toolkit for India",
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc -p .",
+    "check": "npm run typecheck && npm test",
+    "samples": "vite-node scripts/dump-example.ts"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "typescript": "^5.9.3",
+    "vitest": "^2.1.9"
+  },
+  "private": true,
+  "type": "module"
+}
